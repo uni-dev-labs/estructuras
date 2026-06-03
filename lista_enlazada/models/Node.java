@@ -1,34 +1,27 @@
 package lista_enlazada.models;
 
 /**
- * Clase Node: representa un nodo de la lista enlazada simple.
- * Cada nodo guarda:
- *  - un valor entero (value)
- *  - una referencia al siguiente nodo (next)
+ * Nodo de la lista enlazada simple.
+ *
+ * ┌──────────────────────────────┬────────┐
+ * │  transaction (Transaccion)   │  next ─┼──► siguiente nodo
+ * └──────────────────────────────┴────────┘
+ *
+ * Cada nodo almacena UNA transacción bancaria y una referencia
+ * al siguiente nodo de la cadena. El último nodo apunta a null.
  */
 public class Node {
-    private int value; // Valor que almacena el nodo
-    private Node next; // Referencia al siguiente nodo de la lista
 
-    public Node(int value) {
-        this.value = value;
-        this.next = null;
+    private Transaccion transaction; // Datos del movimiento bancario
+    private Node        next;        // Enlace al siguiente nodo
+
+    public Node(Transaccion transaction) {
+        this.transaction = transaction;
+        this.next        = null;
     }
 
-    public int getValue() {
-        return value;
-    }
-
-    //Devuelve la referencia al siguiente nodo. Si es null, este nodo es el último de la lista.
-    public Node getNext() {
-        return next;
-    }
-
-    public void setValue(int value) {
-        this.value = value;
-    }
-
-    public void setNext(Node next) {
-        this.next = next;
-    }
+    // ── Getters / Setters ─────────────────────────────────────────────────────
+    public Transaccion getTransaction()   { return transaction; }
+    public Node        getNext()          { return next; }
+    public void        setNext(Node next) { this.next = next; }
 }
